@@ -16,7 +16,7 @@ frontend:
   singleSharedSession: false
 
 loadGenerator:
-  create: false
+  create: true
   name: loadgenerator
   checkFrontendInitContainer: true
 
