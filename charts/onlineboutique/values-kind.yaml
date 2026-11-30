@@ -5,8 +5,8 @@ images:
 frontend:
   image:
     repository: "ghcr.io/verhovniku/online-boutique-frontend"
-    tag: "55cb6fbb79c036db4534d61e781c3194a8547b0d"
-    digest: "sha256:15f3ee4260c6e6d3e0004dfc46092e385c2fdbb2278ec450e13ab27a6f7332bc"
+    tag: "does-not-exist-t06"
+    digest: ""
   create: true
   name: frontend
   replicas: 2
