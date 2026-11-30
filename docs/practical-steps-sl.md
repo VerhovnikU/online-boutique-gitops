@@ -142,9 +142,9 @@ V nastavitvah **aplikacijskega** repozitorija pod Settings → Secrets and varia
 | Vrsta | Ime | Vrednost |
 |---|---|---|
 | Repository variable | `GITOPS_REPOSITORY` | `mojeime/online-boutique-gitops` |
-| Repository secret | `GITOPS_TOKEN` | Fine-grained PAT z dostopom samo do GitOps repozitorija in Contents read/write |
+| Repository secret | `GITOPS_DEPLOY_KEY` | Zasebni ključ SSH. Javni del je v nastavitvah GitOps repozitorija dodan kot deploy key s pravico pisanja. |
 
-Za žeton določimo veljavnost, ki pokrije izvedbo. Morebitna pravila organizacije zahtevajo tudi njeno odobritev. Token v tem postopku spreminja samo values datoteko; ne potrebuje Kubernetes poverilnic. GitOps veja mora dovoljevati temu računu običajen push. Če zahteva pull request, workflow pravilno odpove pri push; uporabimo odobren PR postopek ali namenski laboratorijski repo z ustreznimi pravili. Zaščit obstoječih projektov ne izključujemo.
+Ključ uporabimo izključno za dostavo iz aplikacijskega delovnega toka v konfiguracijski repozitorij. Morebitna pravila organizacije zahtevajo tudi njeno odobritev. Token v tem postopku spreminja samo values datoteko; ne potrebuje Kubernetes poverilnic. GitOps veja mora dovoljevati temu računu običajen push. Če zahteva pull request, workflow pravilno odpove pri push; uporabimo odobren PR postopek ali namenski laboratorijski repo z ustreznimi pravili. Zaščit obstoječih projektov ne izključujemo.
 
 ## 9 Prva slika in GHCR
 
@@ -259,7 +259,7 @@ Skripta 14 ne zbira Secret objektov ali kubeconfiga. Shrani tudi seznam deklarir
 | `Pending` | `k describe pod IME -n online-boutique`; prosti CPU/RAM in Ready vozlišča. |
 | `ImagePullBackOff` | Natančna slika, obstoječ tag/digest, javni GHCR, omrežje in arhitektura. |
 | `ComparisonError` ali `InvalidSpecError` | Pot charta, YAML ter dovoljene vrste virov v AppProject. |
-| CI push zavrnjen | Veljavnost in dostop PAT, spremenljivka GITOPS_REPOSITORY, pravila main. |
+| CI push zavrnjen | Prisotnost skrivnosti GITOPS_DEPLOY_KEY in dovoljenje za zapis namenskega ključa, spremenljivka GITOPS_REPOSITORY, pravila main. |
 | `git push` non-fast-forward | `git fetch` in pregled sprememb; uskladimo lokalno vejo brez force push. |
 | Trgovina po rollout ne odgovarja | Ponovno zaženemo port-forward, nato preverimo aplikacijske dogodke. |
 | selfHeal nima učinka | Zdrav trenutni HEAD, enabled/selfHeal in odsotnost drugega upravljalca replik. |

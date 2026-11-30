@@ -41,6 +41,12 @@ bash scripts/13-wait-revision.sh "$(git rev-parse HEAD)"
 
 Geslo izpiši ločeno s `bash scripts/16-show-admin-password.sh`. V dveh dodatnih terminalih zaženi skripti `06-port-forward-argocd.sh` in `07-port-forward-frontend.sh`. Za oddaljeni strežnik dodaj SSH tunel po navodilih.
 
+## Izvedeni laboratorij
+
+GitOps repozitorij je na [GitHubu](https://github.com/VerhovnikU/online-boutique-gitops), aplikacijski repozitorij pa je [online-boutique-app](https://github.com/VerhovnikU/online-boutique-app). Dejanska postavitev uporablja Ubuntu 24.04.5, Docker 29.1.3, Kubernetes v1.34.3 in Argo CD v3.4.15. Stanje datoteke values-kind.yaml po preizkusih vsebuje dve repliki in dostavljeno sliko frontenda. Za ponovitev T02 iz osnovnega stanja glej začetno revizijo 5db81805c9941d297847844208fde3f23b0c9b30.
+
+Za ponovljiv nakup v testnem okolju pri delujočem posredovanju vrat izvedi `python3 scripts/20-checkout.py evidence/nov-nakup`. Izpis in potrditev simuliranega naročila se shranita v novo mapo. Lokalni vrati sta 8081 za trgovino in 8080 za Argo CD.
+
 ## Obseg preverjanja
 
 `18-validate.sh` izvaja Helm lint, dejansko izriše manifeste več scenarijev in preveri, da sprememba slike frontenda ne spremeni drugih storitev. To še ne potrjuje delovanja v živi gruči, dostopnosti GHCR ali uspešnega izvajanja GitHub Actions. Te korake izvedemo na ciljnem strežniku in shranimo rezultate.

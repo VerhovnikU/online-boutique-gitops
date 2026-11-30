@@ -89,8 +89,8 @@ V lokalnem brskalniku odpremo [Argo CD](https://localhost:8080) in [trgovino](ht
 
 ## Izbrane različice in ponovljivost
 
-Osnova je kind v0.31.0 s sliko Kubernetes v1.34.3, Argo CD v3.3.13 in Helm v3.17.3. To so fiksirane različice za opisani primer, ne oznaka »latest«. Pred dejansko izvedbo preverimo obvestila o izdajah in po potrebi nadgradimo `versions.env`, nato ponovimo preverjanje in v rezultatih navedemo uporabljene različice.
+Osnova je kind v0.31.0 s sliko Kubernetes v1.34.3, Argo CD v3.4.15 in Helm v3.17.3. To so fiksirane različice za opisani primer, ne oznaka »latest«. Pred dejansko izvedbo preverimo obvestila o izdajah in po potrebi nadgradimo `versions.env`, nato ponovimo preverjanje in v rezultatih navedemo uporabljene različice.
 
 - [Izdaja kind v0.31.0 in digesti vozlišč](https://github.com/kubernetes-sigs/kind/releases/tag/v0.31.0)
-- [Izdaja Argo CD v3.3.13](https://github.com/argoproj/argo-cd/releases/tag/v3.3.13)
+- [Izdaja Argo CD v3.4.15](https://github.com/argoproj/argo-cd/releases/tag/v3.4.15)
 - [Namestitev Helm](https://helm.sh/docs/intro/install/)
