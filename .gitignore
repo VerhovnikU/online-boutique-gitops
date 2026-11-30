@@ -1,0 +1,9 @@
+.env
+.DS_Store
+*.bak
+.venv/
+.tools/
+__pycache__/
+evidence/*
+!evidence/.gitkeep
+rendered.yaml

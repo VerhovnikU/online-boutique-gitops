@@ -1,0 +1,45 @@
+name: Set frontend image manually
+on:
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: 'Lowercase image repository without tag'
+        required: true
+      tag:
+        description: 'Existing image tag'
+        required: true
+      digest:
+        description: 'Optional sha256 digest; preferred for repeatability'
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: manual-gitops-update
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Change only frontend
+        env:
+          IMAGE: ${{ inputs.repository }}
+          TAG: ${{ inputs.tag }}
+          DIGEST: ${{ inputs.digest }}
+        run: python3 scripts/edit-values.py image "$IMAGE" "$TAG" "$DIGEST"
+      - name: Validate desired state before publishing
+        run: |
+          bash scripts/install-tools.sh helm-only
+          python3 -m pip install -r requirements-dev.txt
+          bash scripts/18-validate.sh
+      - name: Commit desired state
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add charts/onlineboutique/values-kind.yaml
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Set frontend image from manual workflow'
+          git push origin HEAD:main

@@ -1,0 +1,48 @@
+images:
+  repository: us-central1-docker.pkg.dev/google-samples/microservices-demo
+  tag: "v0.10.5"
+
+frontend:
+  image:
+    repository: ""
+    tag: ""
+    digest: ""
+  create: true
+  name: frontend
+  replicas: 1
+  externalService: false
+  cymbalBranding: false
+  platform: local
+  singleSharedSession: false
+
+loadGenerator:
+  create: false
+  name: loadgenerator
+  checkFrontendInitContainer: true
+
+networkPolicies:
+  create: false
+
+sidecars:
+  create: false
+
+authorizationPolicies:
+  create: false
+
+opentelemetryCollector:
+  create: false
+  name: opentelemetrycollector
+  projectId: "PROJECT_ID"
+
+googleCloudOperations:
+  profiler: false
+  tracing: false
+  metrics: false
+
+cartDatabase:
+  type: redis
+  connectionString: "redis-cart:6379"
+  inClusterRedis:
+    create: true
+    name: redis-cart
+    publicRepository: true

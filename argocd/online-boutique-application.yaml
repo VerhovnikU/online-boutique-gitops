@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: online-boutique
+  namespace: argocd
+spec:
+  project: diploma
+  source:
+    repoURL: "https://github.com/VerhovnikU/online-boutique-gitops.git"
+    targetRevision: "main"
+    path: charts/onlineboutique
+    helm:
+      releaseName: online-boutique
+      valueFiles:
+        - values-kind.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: online-boutique
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+      allowEmpty: false

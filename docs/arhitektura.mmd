@@ -1,0 +1,14 @@
+flowchart LR
+    U[Razvijalec] --> A[Aplikacijski Git repozitorij]
+    A --> CI[GitHub Actions test in build]
+    CI --> R[GHCR slika frontenda]
+    CI --> G[GitOps repozitorij]
+    subgraph S[Ubuntu strežnik]
+      subgraph K[Gruča kind]
+        C[Argo CD] --> D[Kubernetes Deployment]
+        D --> P[Online Boutique in Redis]
+      end
+    end
+    C -- bere konfiguracijo --> G
+    K -- prevzame slike --> R
+    U -- SSH tunel --> P

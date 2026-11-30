@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: diploma
+  namespace: argocd
+spec:
+  description: Online Boutique v namenskem testnem prostoru
+  sourceRepos:
+    - "https://github.com/VerhovnikU/online-boutique-gitops.git"
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: online-boutique
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - group: ""
+      kind: Service
+    - group: ""
+      kind: ServiceAccount
+    - group: apps
+      kind: Deployment

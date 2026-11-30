@@ -1,0 +1,8 @@
+test_id,ponovitev,zacetek_utc,konec_utc,gitops_commit,app_commit,image_digest,pricakovano,dejansko,status,dokaz,opombe
+T01,1,,,,,,Synced Healthy in funkcionalna trgovina,,NI_IZVEDENO,,
+T02,1,,,,,,Frontend dve repliki iz Git,,NI_IZVEDENO,,
+T03,1,,,,,,Vrnitev replik brez novega Git commita,,NI_IZVEDENO,,
+T04,1,,,,,,Loadgenerator ustvarjen in nato odstranjen,,NI_IZVEDENO,,
+T05,1,,,,,,Nova slika samo na frontendu,,NI_IZVEDENO,,
+T06,1,,,,,,Nedostopna slika in neuspešen rollout,,NI_IZVEDENO,,
+T07,1,,,,,,Revert in ponovna zdrava uvedba,,NI_IZVEDENO,,

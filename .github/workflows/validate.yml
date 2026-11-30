@@ -1,0 +1,19 @@
+name: Validate GitOps configuration
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Helm and Python dependencies
+        run: |
+          bash scripts/install-tools.sh helm-only
+          python3 -m pip install -r requirements-dev.txt
+      - name: Render and validate all experiment variants
+        run: bash scripts/18-validate.sh
