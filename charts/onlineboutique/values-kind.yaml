@@ -9,7 +9,7 @@ frontend:
     digest: ""
   create: true
   name: frontend
-  replicas: 1
+  replicas: 2
   externalService: false
   cymbalBranding: false
   platform: local
